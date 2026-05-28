@@ -6,6 +6,20 @@
 
 
     Seccion de especilida de medicas en grid coloca(clinica general, cardiologia, pediatria, traumatologia, neurologia,ginecologia), con estilo card su nombre y un breve descripcion maximo tres lineas el gris debe ser tres columnas,
+    Agrega Las siguentes secciones Nuestros medicos debe de contener tres medicos  en formato tipo card con una imagen y con el siguiente contenido (nombre completo, especilidad, descripcion de maximo tres lineas)
+    Lista de nombres("juan apalmo","deibi herndez","claudio garcia"),
+
+    Seccion obras sosciales de ser un lista (OSDE, Swiss Medical, 
+    Galeno, IOMA, Medicus, Sancor Salud) con el nombre de cada cobertura
+
+    seccion footer debe de contener (direccion,telefon.emal.horarios de atencion)colocar derecheos de autor nombre del autor robinson, Mapa placeholder (un div con texto)
+    ccs debe de cumplir con los siguiente requisitos, 
+    -verse corectamente en patallas de 1014px de ancho 
+    -resposive
+    -colores AA
+
+    -agrega a la seccion de hero  Indicadores de confianza: al menos 3 datos destacados (ej. cantidad de especialidades, anos de 
+    experiencia, pacientes atendidos) los quiero un lado derecho simples
 
 
 

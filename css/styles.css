@@ -43,29 +43,65 @@ body {
 
 .navbar a {
     text-decoration: none;
-    color: #333;
-    font-weight: 500;
+    color: #111;
+    font-weight: 600;
     transition: color 0.3s ease;
 }
 
 .navbar a:hover {
-    color: #0066cc;
+    color: #003d99;
 }
 
 /* ========== HERO SECTION ========== */
 .hero {
     background: linear-gradient(135deg, #0066cc 0%, #003d99 50%, #001a4d 100%);
-    min-height: 500px;
+    min-height: 520px;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 2rem;
+    padding: 2rem 1.5rem;
     color: white;
-    text-align: center;
+}
+
+.hero-inner {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    align-items: center;
+    gap: 2rem;
+    width: 100%;
+    max-width: 1200px;
+    padding: 2rem 0;
 }
 
 .hero-content {
-    max-width: 600px;
+    max-width: 580px;
+    text-align: left;
+}
+
+.hero-indicators {
+    display: grid;
+    gap: 1rem;
+}
+
+.indicator-card {
+    background-color: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 16px;
+    padding: 1.5rem 1.25rem;
+    backdrop-filter: blur(10px);
+}
+
+.indicator-value {
+    font-size: 2.2rem;
+    font-weight: 700;
+    margin-bottom: 0.4rem;
+    color: #ffffff;
+}
+
+.indicator-label {
+    font-size: 1rem;
+    color: #e6f2ff;
+    line-height: 1.5;
 }
 
 .hero-title {
@@ -344,13 +380,13 @@ body {
 
 .footer-section ul li {
     margin-bottom: 0.8rem;
-    color: #d0d0d0;
+    color: #e5e5e5;
     font-size: 0.95rem;
     line-height: 1.6;
 }
 
 .footer-section a {
-    color: #0066cc;
+    color: #87c1ff;
     text-decoration: none;
     transition: color 0.3s ease;
 }
@@ -385,6 +421,21 @@ body {
 }
 
 /* ========== RESPONSIVE ========== */
+@media (max-width: 1014px) {
+    .hero-inner {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .hero-content {
+        text-align: center;
+    }
+
+    .hero-indicators {
+        grid-template-columns: 1fr;
+    }
+}
+
 @media (max-width: 768px) {
     .especialidades-grid {
         grid-template-columns: repeat(2, 1fr);
