@@ -69,5 +69,6 @@
     • El mensaje de confirmacion debe incluir: nombre del paciente, especialidad, fecha y hora del turno, 
     y el numero de turno generado.
 
+los prompts se adecuaron con los que se pedia se tarto de ser los mas descriptivo a la hora de elaborar las pagina se noto que en la parte de resposive tuve que ajustar un poco la forma y la validacion me base full pdf para cumplir y se probo que no mandara el formulario si algun campo esta vacio o no cumple con los caracteres minimos las fecha de nacimientos,
 
-    
+en si los prompts estan bien pero creo que falta ser mas tecnico a la hora de hacerlos
