@@ -119,84 +119,56 @@
                                 <option value="teams">Teams</option>
                             </select>
                         </label>
+                        <div class="form-title">Cobertura médica</div>
+                        <label>
+                            <span>Cobertura</span>
+                            <select name="cobertura" id="cobertura" required>
+                                <option value="">Seleccione una cobertura</option>
+                                <option value="particular">Particular</option>
+                                <option value="osde">OSDE</option>
+                                <option value="swiss_medical">Swiss Medical</option>
+                                <option value="galeno">Galeno</option>
+                                <option value="ioma">IOMA</option>
+                                <option value="medicus">Medicus</option>
+                                <option value="sancor_salud">Sancor Salud</option>
+                            </select>
+                        </label>
+                        <label id="credencial-group" class="hidden full-width">
+                            <span>Número de credencial</span>
+                            <input type="text" name="numero_credencial" id="numero_credencial" minlength="5" pattern="[A-Za-z0-9]{5,}" placeholder="Ej: A1234" />
+                        </label>
+                        <label id="plan-group" class="hidden full-width">
+                            <span>Plan</span>
+                            <input type="text" name="plan" id="plan" placeholder="Nombre del plan" />
+                        </label>
+                        <div class="form-title">Información adicional</div>
+                        <label class="checkbox-group full-width">
+                            <input type="checkbox" name="primera_visita" id="primera-visita">
+                            <span>Primera visita</span>
+                        </label>
+                        <label id="conoce-group" class="hidden full-width">
+                            <span>¿Cómo nos conoció?</span>
+                            <input type="text" name="como_nos_conocio" id="como_nos_conocio" placeholder="Ej: Internet, amigo, redes sociales" />
+                        </label>
+                        <label class="full-width">
+                            <span>Motivo de consulta</span>
+                            <textarea name="motivo_consulta" id="motivo_consulta" rows="4" required minlength="20" placeholder="Describa brevemente el motivo de su consulta"></textarea>
+                        </label>
+                        <label class="checkbox-group full-width">
+                            <input type="checkbox" name="estudios_previos" id="estudios-previos">
+                            <span>Poseo estudios previos</span>
+                        </label>
+                        <label id="descripcion-estudios-group" class="hidden full-width">
+                            <span>Descripción de estudios</span>
+                            <textarea name="descripcion_estudios" id="descripcion_estudios" rows="4" minlength="20" placeholder="Detalle el estudio previo"></textarea>
+                        </label>
                     </div>
                     <button type="submit" class="btn-solicitar">Enviar solicitud</button>
                 </form>
+                <div id="confirmacion-mensaje" class="confirmacion hidden"></div>
             </div>
         </section>
     </main>
-    <script>
-        document.addEventListener('DOMContentLoaded', function () {
-            const especialidadSelect = document.getElementById('especialidad');
-            const medicoSelect = document.getElementById('medico');
-            const modalidadSelect = document.getElementById('modalidad');
-            const plataformaGroup = document.getElementById('plataforma-group');
-
-            const medicosPorEspecialidad = {
-                clinica_general: [
-                    { value: 'juan_aparicio', label: 'Juan Aparicio' },
-                    { value: 'laura_lopez', label: 'Laura López' }
-                ],
-                cardiologia: [
-                    { value: 'martin_perez', label: 'Martín Pérez' },
-                    { value: 'valeria_suarez', label: 'Valeria Suárez' }
-                ],
-                pediatria: [
-                    { value: 'deibi_hernandez', label: 'Deibi Hernández' },
-                    { value: 'lucas_molina', label: 'Lucas Molina' }
-                ],
-                ginecologia: [
-                    { value: 'ana_rodriguez', label: 'Ana Rodríguez' },
-                    { value: 'carla_gomez', label: 'Carla Gómez' }
-                ],
-                traumatologia: [
-                    { value: 'claudio_garcia', label: 'Claudio García' },
-                    { value: 'emilio_castro', label: 'Emilio Castro' }
-                ],
-                neurologia: [
-                    { value: 'isabel_torres', label: 'Isabel Torres' },
-                    { value: 'federico_diaz', label: 'Federico Díaz' }
-                ]
-            };
-
-            function actualizarMedicos() {
-                const especialidad = especialidadSelect.value;
-                medicoSelect.innerHTML = '';
-
-                if (!especialidad || !medicosPorEspecialidad[especialidad]) {
-                    medicoSelect.disabled = true;
-                    medicoSelect.innerHTML = '<option value="">Seleccione primero una especialidad</option>';
-                    return;
-                }
-
-                medicoSelect.disabled = false;
-                medicoSelect.innerHTML = '<option value="">Seleccione un médico</option>';
-                medicosPorEspecialidad[especialidad].forEach(function (medico) {
-                    const option = document.createElement('option');
-                    option.value = medico.value;
-                    option.textContent = medico.label;
-                    medicoSelect.appendChild(option);
-                });
-            }
-
-            function actualizarPlataforma() {
-                const modalidad = modalidadSelect.value;
-                if (modalidad === 'videoconsulta') {
-                    plataformaGroup.classList.remove('hidden');
-                    plataformaGroup.querySelector('select').setAttribute('required', 'required');
-                } else {
-                    plataformaGroup.classList.add('hidden');
-                    plataformaGroup.querySelector('select').removeAttribute('required');
-                    plataformaGroup.querySelector('select').value = '';
-                }
-            }
-
-            especialidadSelect.addEventListener('change', actualizarMedicos);
-            modalidadSelect.addEventListener('change', actualizarPlataforma);
-
-            actualizarMedicos();
-            actualizarPlataforma();
-        });
-    </script>
+    <script src="js/validaciones.js"></script>
 </body>
 </html>

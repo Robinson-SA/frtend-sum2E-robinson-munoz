@@ -20,7 +20,8 @@
 
     -agrega a la seccion de hero  Indicadores de confianza: al menos 3 datos destacados (ej. cantidad de especialidades, anos de 
     experiencia, pacientes atendidos) los quiero un lado derecho simples
-
+--comentarios
+    en general los prompts se aplicaron un forma correcta, pero se me fue agrega unas cosas comple con los criterios de 
 
 
 --Etapa 2
@@ -33,3 +34,40 @@
     -- Telefono (type="tel")
     -- Fecha de nacimiento (type="date")
     -- Genero (select): Masculino / Femenino / Otro / Prefiero no especificar
+
+
+    el css de turnos de estar en turno.css, agrega un seccion de datos del truno debe contner los siguiente 
+    -- Especialidad (select): Clinica General, Cardiologia, Pediatria, Ginecologia, Traumatologia, 
+    Neurologia.
+    --Medico (select): Las opciones deben cambiar segun la especialidad seleccionada. Incluye al menos 
+    2 medicos por especialidad. Este campo se habilita solo cuando hay una especialidad seleccionada.--Tipo de consulta (select): Primera consulta / Control / Resultado de estudios.
+    --Fecha del turno (type="date").
+    agrega en turnos la seccion de cobertura medica debe de contener Cobertura: obligatoria.
+    • Numero de credencial: obligatorio si la cobertura NO es "Particular". Debe tener al menos 5 
+    caracteres alfanumericos.
+    • Plan: obligatorio si la cobertura NO es "Particular"
+
+
+    seccion de informacion adicional debe de contener lo siguiente  Como nos conocio: obligatorio si el checkbox de primera visita esta marcado.
+    • Motivo de consulta: obligatorio, minimo 20 caracteres.
+
+    todo el js de pagina debe de estar en validaciones.js 
+
+    validacion de turno.html
+    • Medico: se habilita y actualiza sus opciones cuando el usuario selecciona una especialidad.
+    • Plataforma preferida: se muestra solo cuando la modalidad seleccionada es "Videoconsulta".
+    • Numero de credencial y Plan: se muestran cuando la cobertura es distinta de "Particular".
+    • Como nos conocio: se muestra cuando el checkbox de primera visita esta marcado.
+    • Descripcion de estudios: se muestra cuando el checkbox de estudios previos esta marcado.
+
+    Usar preventDefault() para evitar el envio del formulario por defecto.
+    • Recorrer todos los campos y aplicar campo-error o campo-ok segun corresponda.
+    • Si existe al menos un error, usar element.scrollIntoView({ behavior: "smooth" }) para desplazarse al 
+    primer campo invalido.
+    • Si todos los campos son validos, mostrar un mensaje de confirmacion en pantalla con un numero de 
+    turno generado con Math.random() (formato: TURN-XXXXX, donde X son digitos).
+    • El mensaje de confirmacion debe incluir: nombre del paciente, especialidad, fecha y hora del turno, 
+    y el numero de turno generado.
+
+
+    

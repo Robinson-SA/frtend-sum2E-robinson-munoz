@@ -51,12 +51,35 @@
     color: #1a1a2e;
 }
 
+.checkbox-group {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    background-color: #f8faff;
+    border: 1px solid #ced4da;
+    border-radius: 12px;
+    padding: 0.9rem 1rem;
+}
+
+.checkbox-group input[type="checkbox"] {
+    width: 1rem;
+    height: 1rem;
+}
+
+.checkbox-group span {
+    margin: 0;
+    font-size: 0.98rem;
+    font-weight: 600;
+    color: #1a1a2e;
+}
+
 .turno-form span {
     font-size: 0.98rem;
 }
 
-.turno-form input,
-.turno-form select {
+..turno-form input,
+.turno-form select,
+.turno-form textarea {
     width: 100%;
     padding: 0.95rem 1rem;
     border: 1px solid #ced4da;
@@ -67,8 +90,14 @@
     transition: border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
+.turno-form textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
 .turno-form input:focus,
-.turno-form select:focus {
+.turno-form select:focus,
+.turno-form textarea:focus {
     border-color: #0066cc;
     outline: none;
     box-shadow: 0 0 0 4px rgba(0, 102, 204, 0.12);
@@ -99,6 +128,31 @@
     background-color: #0052a3;
     transform: translateY(-2px);
     box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
+}
+
+.campo-error {
+    border-color: #d93025 !important;
+    box-shadow: 0 0 0 3px rgba(217, 48, 37, 0.18) !important;
+}
+
+.campo-ok {
+    border-color: #0f9d58 !important;
+    box-shadow: 0 0 0 3px rgba(15, 157, 88, 0.14) !important;
+}
+
+.confirmacion {
+    margin-top: 1.5rem;
+    padding: 1.8rem 1.6rem;
+    border-radius: 16px;
+    background-color: #e8f6ff;
+    border: 1px solid #b4d9ff;
+    color: #0f3d66;
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+.confirmacion strong {
+    color: #003d99;
 }
 
 @media (max-width: 768px) {
