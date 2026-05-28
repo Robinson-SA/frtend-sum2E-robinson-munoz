@@ -1,0 +1,11 @@
+
+--Etapa 1
+    La pagina web debe estar con la siguiente estructura; Header debe de contener el nombre de la clinica SaludPlus, navbar(inicio,Especialidades, medicos, Obras Sociales, Contacto), de permanecer al hacer scroll, 
+
+    seccion hero debe de contener de fondo un color con degradado el nombre de clinica "SaludPlus" En medio con una pequeña descripcion, bonton"solicitar turno" que redirija a turnos.html,
+
+
+    Seccion de especilida de medicas en grid coloca(clinica general, cardiologia, pediatria, traumatologia, neurologia,ginecologia), con estilo card su nombre y un breve descripcion maximo tres lineas el gris debe ser tres columnas,
+
+
+
