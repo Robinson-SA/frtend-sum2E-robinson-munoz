@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solicitar Turno - SaludPlus</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/turno.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container-header">
+            <div class="logo">
+                <h1>SaludPlus</h1>
+            </div>
+            <nav class="navbar">
+                <ul class="nav-list">
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="index.html#especialidades">Especialidades</a></li>
+                    <li><a href="index.html#medicos">Médicos</a></li>
+                    <li><a href="index.html#obras-sociales">Obras Sociales</a></li>
+                    <li><a href="index.html#contacto">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="turno-page">
+        <section class="turno-section">
+            <div class="container">
+                <h2 class="section-title">Solicitar Turno</h2>
+                <p class="section-subtitle">Complete el formulario para reservar su cita en SaludPlus.</p>
+                <form class="turno-form" action="#" method="post">
+                    <div class="form-grid">
+                        <label>
+                            <span>Nombre</span>
+                            <input type="text" name="nombre" required>
+                        </label>
+                        <label>
+                            <span>Apellido</span>
+                            <input type="text" name="apellido" required>
+                        </label>
+                        <label>
+                            <span>DNI</span>
+                            <input type="text" name="dni" required>
+                        </label>
+                        <label>
+                            <span>Correo electrónico</span>
+                            <input type="email" name="correo" required>
+                        </label>
+                        <label>
+                            <span>Teléfono</span>
+                            <input type="tel" name="telefono" required>
+                        </label>
+                        <label>
+                            <span>Fecha de nacimiento</span>
+                            <input type="date" name="nacimiento" required>
+                        </label>
+                        <label class="full-width">
+                            <span>Género</span>
+                            <select name="genero" required>
+                                <option value="">Seleccione una opción</option>
+                                <option value="masculino">Masculino</option>
+                                <option value="femenino">Femenino</option>
+                                <option value="otro">Otro</option>
+                                <option value="prefiero_no_especificar">Prefiero no especificar</option>
+                            </select>
+                        </label>
+
+                        <div class="form-section full-width">
+                            <h3 class="form-section-title">Datos del turno</h3>
+                        </div>
+
+                        <label>
+                            <span>Especialidad</span>
+                            <select name="especialidad" id="especialidad" required>
+                                <option value="">Seleccione una especialidad</option>
+                                <option value="Clinica General">Clínica General</option>
+                                <option value="Cardiologia">Cardiología</option>
+                                <option value="Pediatria">Pediatría</option>
+                                <option value="Ginecologia">Ginecología</option>
+                                <option value="Traumatologia">Traumatología</option>
+                                <option value="Neurologia">Neurología</option>
+                            </select>
+                        </label>
+
+                        <label>
+                            <span>Médico</span>
+                            <select name="medico" id="medico" disabled required>
+                                <option value="">Seleccione una especialidad primero</option>
+                            </select>
+                        </label>
+
+                        <label class="full-width">
+                            <span>Tipo de consulta</span>
+                            <select name="tipo_consulta" required>
+                                <option value="">Seleccione tipo de consulta</option>
+                                <option value="primera_consulta">Primera consulta</option>
+                                <option value="control">Control</option>
+                                <option value="resultado_estudios">Resultado de estudios</option>
+                            </select>
+                        </label>
+
+                        <label>
+                            <span>Fecha del turno</span>
+                            <input type="date" name="fecha_turno" required>
+                        </label>
+                        <label>
+                            <span>Hora del turno</span>
+                            <input type="time" name="hora_turno" required>
+                        </label>
+                        <label>
+                            <span>Modalidad</span>
+                            <select name="modalidad" id="modalidad" required>
+                                <option value="">Seleccione modalidad</option>
+                                <option value="Presencial">Presencial</option>
+                                <option value="Videoconsulta">Videoconsulta</option>
+                            </select>
+                        </label>
+
+                        <label class="full-width hidden" id="plataforma-field">
+                            <span>Plataforma preferida</span>
+                            <select name="plataforma" id="plataforma">
+                                <option value="">Seleccione plataforma</option>
+                                <option value="Zoom">Zoom</option>
+                                <option value="Google Meet">Google Meet</option>
+                                <option value="Teams">Teams</option>
+                            </select>
+                        </label>
+                    </div>
+                    <button type="submit" class="btn-solicitar">Enviar solicitud</button>
+                </form>
+            </div>
+        </section>
+    </main>
+    <script src="js/turno.js"></script>
+</body>
+</html>

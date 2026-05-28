@@ -23,3 +23,13 @@
 
 
 
+--Etapa 2
+    turnos debe de ser un formulario debe de contener lo siguientes 
+    Campos requeridos:
+    -- Nombre (type="text")
+    -- Apellido (type="text")
+    -- DNI (type="text")
+    -- Correo electronico (type="email")
+    -- Telefono (type="tel")
+    -- Fecha de nacimiento (type="date")
+    -- Genero (select): Masculino / Femenino / Otro / Prefiero no especificar
