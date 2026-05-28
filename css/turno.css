@@ -1,3 +1,4 @@
+/* Estilos específicos para la página de solicitud de turno */
 .turno-page {
     background-color: #f4f7fb;
     min-height: calc(100vh - 90px);
@@ -23,7 +24,7 @@
     border-radius: 18px;
     padding: 2.5rem;
     box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
-    max-width: 860px;
+    max-width: 960px;
     margin: 0 auto;
 }
 
@@ -31,6 +32,15 @@
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1.5rem;
+}
+
+.form-title {
+    grid-column: 1 / -1;
+    font-size: 1.25rem;
+    margin-top: 1rem;
+    margin-bottom: 0.75rem;
+    color: #003d99;
+    font-weight: 700;
 }
 
 .turno-form label {
@@ -68,20 +78,8 @@
     grid-column: 1 / -1;
 }
 
-.form-section {
-    border-bottom: 1px solid #e4e9f2;
-    padding-bottom: 1.5rem;
-    margin-top: 1rem;
-}
-
-.form-section-title {
-    font-size: 1.2rem;
-    color: #0066cc;
-    margin-bottom: 1rem;
-}
-
 .hidden {
-    display: none;
+    display: none !important;
 }
 
 .turno-form .btn-solicitar {

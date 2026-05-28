@@ -66,41 +66,34 @@
                                 <option value="prefiero_no_especificar">Prefiero no especificar</option>
                             </select>
                         </label>
-
-                        <div class="form-section full-width">
-                            <h3 class="form-section-title">Datos del turno</h3>
-                        </div>
-
+                        <div class="form-title">Datos del turno</div>
                         <label>
                             <span>Especialidad</span>
                             <select name="especialidad" id="especialidad" required>
                                 <option value="">Seleccione una especialidad</option>
-                                <option value="Clinica General">Clínica General</option>
-                                <option value="Cardiologia">Cardiología</option>
-                                <option value="Pediatria">Pediatría</option>
-                                <option value="Ginecologia">Ginecología</option>
-                                <option value="Traumatologia">Traumatología</option>
-                                <option value="Neurologia">Neurología</option>
+                                <option value="clinica_general">Clínica General</option>
+                                <option value="cardiologia">Cardiología</option>
+                                <option value="pediatria">Pediatría</option>
+                                <option value="ginecologia">Ginecología</option>
+                                <option value="traumatologia">Traumatología</option>
+                                <option value="neurologia">Neurología</option>
                             </select>
                         </label>
-
                         <label>
                             <span>Médico</span>
                             <select name="medico" id="medico" disabled required>
-                                <option value="">Seleccione una especialidad primero</option>
+                                <option value="">Seleccione primero una especialidad</option>
                             </select>
                         </label>
-
-                        <label class="full-width">
+                        <label>
                             <span>Tipo de consulta</span>
                             <select name="tipo_consulta" required>
-                                <option value="">Seleccione tipo de consulta</option>
+                                <option value="">Seleccione una opción</option>
                                 <option value="primera_consulta">Primera consulta</option>
                                 <option value="control">Control</option>
                                 <option value="resultado_estudios">Resultado de estudios</option>
                             </select>
                         </label>
-
                         <label>
                             <span>Fecha del turno</span>
                             <input type="date" name="fecha_turno" required>
@@ -112,19 +105,18 @@
                         <label>
                             <span>Modalidad</span>
                             <select name="modalidad" id="modalidad" required>
-                                <option value="">Seleccione modalidad</option>
-                                <option value="Presencial">Presencial</option>
-                                <option value="Videoconsulta">Videoconsulta</option>
+                                <option value="">Seleccione una modalidad</option>
+                                <option value="presencial">Presencial</option>
+                                <option value="videoconsulta">Videoconsulta</option>
                             </select>
                         </label>
-
-                        <label class="full-width hidden" id="plataforma-field">
+                        <label id="plataforma-group" class="full-width hidden">
                             <span>Plataforma preferida</span>
                             <select name="plataforma" id="plataforma">
-                                <option value="">Seleccione plataforma</option>
-                                <option value="Zoom">Zoom</option>
-                                <option value="Google Meet">Google Meet</option>
-                                <option value="Teams">Teams</option>
+                                <option value="">Seleccione una plataforma</option>
+                                <option value="zoom">Zoom</option>
+                                <option value="google_meet">Google Meet</option>
+                                <option value="teams">Teams</option>
                             </select>
                         </label>
                     </div>
@@ -133,6 +125,78 @@
             </div>
         </section>
     </main>
-    <script src="js/turno.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const especialidadSelect = document.getElementById('especialidad');
+            const medicoSelect = document.getElementById('medico');
+            const modalidadSelect = document.getElementById('modalidad');
+            const plataformaGroup = document.getElementById('plataforma-group');
+
+            const medicosPorEspecialidad = {
+                clinica_general: [
+                    { value: 'juan_aparicio', label: 'Juan Aparicio' },
+                    { value: 'laura_lopez', label: 'Laura López' }
+                ],
+                cardiologia: [
+                    { value: 'martin_perez', label: 'Martín Pérez' },
+                    { value: 'valeria_suarez', label: 'Valeria Suárez' }
+                ],
+                pediatria: [
+                    { value: 'deibi_hernandez', label: 'Deibi Hernández' },
+                    { value: 'lucas_molina', label: 'Lucas Molina' }
+                ],
+                ginecologia: [
+                    { value: 'ana_rodriguez', label: 'Ana Rodríguez' },
+                    { value: 'carla_gomez', label: 'Carla Gómez' }
+                ],
+                traumatologia: [
+                    { value: 'claudio_garcia', label: 'Claudio García' },
+                    { value: 'emilio_castro', label: 'Emilio Castro' }
+                ],
+                neurologia: [
+                    { value: 'isabel_torres', label: 'Isabel Torres' },
+                    { value: 'federico_diaz', label: 'Federico Díaz' }
+                ]
+            };
+
+            function actualizarMedicos() {
+                const especialidad = especialidadSelect.value;
+                medicoSelect.innerHTML = '';
+
+                if (!especialidad || !medicosPorEspecialidad[especialidad]) {
+                    medicoSelect.disabled = true;
+                    medicoSelect.innerHTML = '<option value="">Seleccione primero una especialidad</option>';
+                    return;
+                }
+
+                medicoSelect.disabled = false;
+                medicoSelect.innerHTML = '<option value="">Seleccione un médico</option>';
+                medicosPorEspecialidad[especialidad].forEach(function (medico) {
+                    const option = document.createElement('option');
+                    option.value = medico.value;
+                    option.textContent = medico.label;
+                    medicoSelect.appendChild(option);
+                });
+            }
+
+            function actualizarPlataforma() {
+                const modalidad = modalidadSelect.value;
+                if (modalidad === 'videoconsulta') {
+                    plataformaGroup.classList.remove('hidden');
+                    plataformaGroup.querySelector('select').setAttribute('required', 'required');
+                } else {
+                    plataformaGroup.classList.add('hidden');
+                    plataformaGroup.querySelector('select').removeAttribute('required');
+                    plataformaGroup.querySelector('select').value = '';
+                }
+            }
+
+            especialidadSelect.addEventListener('change', actualizarMedicos);
+            modalidadSelect.addEventListener('change', actualizarPlataforma);
+
+            actualizarMedicos();
+            actualizarPlataforma();
+        });
+    </script>
 </body>
 </html>
